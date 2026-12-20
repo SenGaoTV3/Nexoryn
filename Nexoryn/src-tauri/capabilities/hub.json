@@ -1,0 +1,5 @@
+{
+  "identifier": "hub",
+  "windows": ["hub","dock","windows-dock","desktop","control","settings","calendar","forecast","specs","launcher","player","mixer","overflow","youtube","discord","facebook"],
+  "permissions": ["core:event:allow-listen","core:event:allow-unlisten","core:event:allow-emit-to","core:window:allow-start-dragging","core:window:allow-set-focus"]
+}

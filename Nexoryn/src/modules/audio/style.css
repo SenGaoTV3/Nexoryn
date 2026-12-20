@@ -1,0 +1,14 @@
+#mixer {display:flex;flex-direction:column;height:100%;background:#08162567}
+#closeMixer {margin-left:auto}
+#channels {padding:4px 20px;overflow-y:auto;scrollbar-width:thin;flex:1}
+.channel {padding:12px 0;display:grid;grid-template-columns:34px 1fr 48px;align-items:center;gap:3px 10px;border-bottom:1px solid var(--line)}
+.channel strong {grid-column:1/-1;font-size:.94em;font-weight:550;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.channel input[type=range] {width:100%;margin:0}
+.channel .tool,.master strong {color:var(--mint)}
+.muted .tool {color:#ffbe9c}
+.muted input {opacity:.5}
+.channel output {font-size:13px}
+#masterChannel .master {margin:12px 19px 4px;background:#1c3442;padding:12px 14px;border:1px solid #97ead92b;border-radius:12px}
+#channels:empty::before {content:'♪';display:grid;place-content:center;height:100%;font-size:52px;color:#86e4db77}
+#audioStatus {font-size:13px;padding:12px 18px 16px;text-align:center;color:var(--muted)}
+

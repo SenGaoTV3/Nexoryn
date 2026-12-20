@@ -1,0 +1,35 @@
+[package]
+name = "nexoryn"
+default-run = "nexoryn"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "nexoryn-guard"
+path = "src/modules/taskbar/guard.rs"
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+webview2-com = "0.39.1"
+tauri = { version = "2", features = ["tray-icon", "image-ico", "custom-protocol"] }
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+base64 = "0.22"
+png = "0.18"
+winreg = "0.56"
+windows = {version="0.62",features=["Win32_Graphics_Dxgi","Win32_System_Power","Win32_System_Performance","Win32_System_Diagnostics_ToolHelp","Win32_Security","Win32_UI_Accessibility","Win32_UI_Input_KeyboardAndMouse","Win32_Graphics_Gdi","Win32_Storage_FileSystem","Win32_Storage_Xps","Win32_Graphics_Dwm","Media_Control","Storage_Streams","Foundation_Collections","Win32_System_WinRT","Win32_Media_Audio_Endpoints","Win32_System_Com_StructuredStorage","Win32_System_Variant","Win32_System_Ole","Win32_System_Threading","Win32_System_SystemInformation","Win32_NetworkManagement_IpHelper","Win32_NetworkManagement_Ndis","Win32_Networking_WinSock","Win32_System_Com","Win32_UI_Shell","Win32_UI_WindowsAndMessaging"]}
+ureq = {version="3",default-features=false,features=["native-tls","json"]}
+url = "2"
+windows-core = "0.62"
+wmi = { version = "0.18.4", default-features = false }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = "s"
+strip = true

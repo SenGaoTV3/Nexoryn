@@ -1,0 +1,20 @@
+{
+  "name": "nexoryn",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "tsc && esbuild src/main.ts --bundle --target=es2022 --minify --outfile=ui/app.js"
+  },
+  "keywords": [],
+  "devDependencies": {
+    "@tauri-apps/api": "^2.13.0",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.94.0",
+    "simple-icons": "^16.41.0",
+    "typescript": "^7.1.2"
+  },
+  "private": true,
+  "dependencies": {
+    "@nghiavuive/lunar_date_vi": "2.0.1"
+  }
+}

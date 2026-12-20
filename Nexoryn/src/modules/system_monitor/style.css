@@ -1,0 +1,17 @@
+#meters{display:grid;position:relative;align-self:stretch;font-size:max(11px,.84em);line-height:1.32;color:#d3deed}
+#meters:not(:has(.meter:not([hidden]))){display:none}
+.meter{display:grid;grid-template-columns:2.3em 3.4em 2.9em;gap:5px;align-items:center}
+.meter strong{text-align:right;color:#fff;font-weight:600}
+.meterHint{display:none;position:absolute;z-index:3;right:calc(100% + 9px);top:50%;transform:translateY(-50%);width:max-content;align-items:center;gap:6px;padding:6px 10px;color:#d6e3f0;background:#102030;border-radius:8px;font-size:12px;pointer-events:none}
+.meter:hover .meterHint{display:flex}
+.meterHint b{color:var(--mint);font-weight:650}
+#usedRam{color:#a8cdff;padding-right:10px;border-right:1px solid var(--line)}
+#freeRam{color:var(--mint)}
+@media(max-width:940px){.meterHint{left:calc(100% + 9px);right:auto}}
+.track {height:3px;background:#e6f2ff30;border-radius:5px;overflow:hidden}
+.track>div {height:100%;width:0;background:var(--mint);border-radius:5px;transition:width .25s}
+#ramFill {background:#92bbff}
+#network {width:max-content;font-size:.86em}
+#network>div {display:flex;gap:6px;align-items:center}
+#network svg {width:15px;height:15px;stroke-width:2.2;color:var(--mint)}
+#network div+div svg {color:#a7c6ff}

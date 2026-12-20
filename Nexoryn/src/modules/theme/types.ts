@@ -1,0 +1,55 @@
+export interface Theme {
+  neutral: boolean;
+  preset: 'classic' | 'minimal' | 'obsidian';
+  accent: string;
+  background: string;
+  text: string;
+  border: number;
+  blur: number;
+  shadow: boolean;
+  radius: number;
+  height: number;
+  margin: number;
+  dockWidth: number;
+  dockEdge: 'left' | 'right' | 'bottom';
+  icon: number;
+  magnify: number;
+  island: number;
+  speed: number;
+  motion: 'balanced' | 'reduced' | 'none' | 'full';
+  widgetScale: number;
+  widgetOpacity: number;
+  layout: string[];
+}
+export interface Desktop {
+  theme: Theme;
+  profile: string;
+  autoGame: boolean;
+  gameApps: string;
+  gameHide: boolean;
+  autoBattery: string;
+  dockMode: string;
+  customApps: string[];
+  splitDock: boolean;
+  shortcuts: string[];
+  widgets: boolean;
+  clock: boolean;
+  meters: boolean;
+  song: boolean;
+  gpu: boolean;
+  adapter: number;
+  seconds: boolean;
+  hour12: boolean;
+  lunar: boolean;
+  holidays: boolean;
+  traffic: boolean;
+  storage: boolean;
+  battery: boolean;
+  uptime: boolean;
+  grid: number;
+  through: boolean;
+  locked: boolean;
+  positions: Record<string, [number, number]>;
+  workspaces: number;
+  names: string[];
+}

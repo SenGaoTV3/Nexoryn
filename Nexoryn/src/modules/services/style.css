@@ -1,0 +1,28 @@
+#service{height:100%;background:linear-gradient(112deg,#112932,#101c2a 42%,#0d1726);display:flex;flex-direction:column}
+.serviceHead,#serviceBrand,.tabs,.pinApps,.voiceKeys{display:flex;align-items:center}
+.serviceHead{gap:5px;min-height:56px;padding:0 11px;font-size:13px;cursor:grab;touch-action:none}
+.serviceHead:active{cursor:grabbing}
+#serviceBrand{padding:6px 9px;gap:9px;font-size:15px}
+#serviceBrand svg{width:23px;height:23px}
+#serviceStatus{flex:1;min-width:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--muted);line-height:42px}
+.tabs{padding:3px;border-radius:10px;background:#0003;gap:2px}
+.tabs button,.pinApps button{padding:6px 11px;font-weight:550;color:var(--muted)}
+.tabs [aria-pressed=true],.pinApps [aria-pressed=true]{color:var(--mint);background:#95e9d21c}
+#unread{background:#da3c5d;font-weight:650;min-width:20px;text-align:center;padding:2px 5px;border-radius:16px}
+#webPlaceholder{display:grid;place-items:center;flex:1;color:var(--muted)}
+#discordControls{text-align:center;padding:19px 24px;overflow:auto}
+.voiceKeys{gap:14px;margin-bottom:16px}
+.voiceKeys button{flex:1;flex-direction:column;border-radius:14px;height:119px;background:#b6ceff12;border:1px solid var(--line)}
+.voiceKeys button:hover{background:#899bff24}
+.voiceKeys svg{width:24px;height:24px;color:#a5b4ff}
+.voiceKeys span{font:12px Consolas;color:var(--mint)}
+#configureVoice{margin:10px auto}
+.pinApps{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:10px 0}
+.pinApps button{padding:9px;border:1px solid var(--line);justify-content:flex-start}
+.pinApps [aria-pressed=false]{opacity:.65;filter:grayscale(1)}
+.pinApps [aria-pressed=true]::after{content:'✓';margin-left:auto}
+#integrations>.group,#saveKeys{margin-bottom:18px}
+#integrations input{font:13px Consolas;background:#071728;border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:180px;color:#fff}
+#integrations .row{min-height:54px;justify-content:space-between}
+@media(max-width:620px){#serviceBrand strong{display:none}.serviceHead{gap:2px;padding:0 6px}.tabs button{padding:6px 9px}}
+

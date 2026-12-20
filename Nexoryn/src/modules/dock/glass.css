@@ -1,0 +1,115 @@
+:root:not([data-theme='classic']) #surface.dock {
+  border-radius: calc(var(--dock-w) * 0.46);
+  background: linear-gradient(150deg, var(--color-surface-hover), transparent 48%), var(--solid-glass);
+  border: var(--edge);
+  padding: 10px 0;
+  align-items: center;
+  gap: 0;
+  animation: pop var(--pop) var(--ease);
+}
+:root:not([data-theme='classic']) #surface.dock::before {
+  display: none;
+}
+:root:not([data-theme='classic']) #surface.dock.bottom {
+  flex-direction: row;
+  padding: 0 10px;
+}
+:root:not([data-theme='classic']) #rail,
+#windowRail {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  overflow: auto;
+  scrollbar-width: none;
+}
+#surface.bottom :is(#rail, #windowRail) {
+  flex-direction: row;
+}
+:root:not([data-theme='classic']) #surface.dock button {
+  width: calc(var(--dock-w) - 6px);
+  height: 48px;
+  flex: none;
+  position: relative;
+  background: none;
+  margin: 0;
+  color: var(--color-primary);
+  border-radius: 0;
+}
+:root:not([data-theme='classic']) #surface.dock.bottom button {
+  width: 48px;
+  height: calc(var(--dock-w) - 6px);
+}
+:root:not([data-theme='classic']) .dock button :is(svg, img) {
+  width: var(--app-icon);
+  height: var(--app-icon);
+  object-fit: contain;
+  transform: var(--zoom, none);
+  transition: transform var(--hover) var(--ease);
+}
+:root:not([data-theme='classic']) .dock button:hover :is(svg, img) {
+  filter: drop-shadow(0 1px 4px var(--glow));
+}
+#surface.dock.split {
+  border: 0 !important;
+  border-radius: 20px 0 0 20px !important;
+}
+#surface.dock.split.windows {
+  border-radius: 0 20px 20px 0 !important;
+}
+#surface.windows #windowRail {
+  max-height: none;
+  min-height: 0;
+  flex: 1;
+}
+#surface.windows #rail:empty + #windowRail {
+  border: 0;
+}
+#surface.windows #dockSettings svg {
+  color: #55b5ff;
+}
+#surface.split {
+  overflow: auto;
+  scrollbar-width: none;
+}
+#windowRail {
+  border-top: 1px solid var(--line);
+  max-height: 145px;
+  flex: 1;
+  margin: 5px 0;
+}
+#surface.bottom #windowRail {
+  border: 0;
+  border-left: 1px solid var(--line);
+  max-height: none;
+  max-width: 145px;
+  margin: 0 5px;
+}
+.dock .live:after {
+  content: '';
+  position: absolute;
+  background: var(--mint);
+  height: 4px;
+  width: 4px;
+  border-radius: 4px;
+  right: 3px;
+  box-shadow: 0 0 5px var(--glow);
+}
+.dock .live.front:after {
+  height: 14px;
+}
+.bottom .live:after {
+  bottom: 3px;
+  right: auto;
+}
+.bottom .live.front:after {
+  width: 14px;
+  height: 4px;
+}
+.dock.bottom #dockSettings {
+  border: 0;
+  border-left: 1px solid var(--line);
+}
+:root:not([data-theme='classic']) #dockSettings {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}

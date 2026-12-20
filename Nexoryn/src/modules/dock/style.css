@@ -1,0 +1,16 @@
+#surface.dock{display:flex;flex-direction:column;align-items:center;padding:5px 0;position:relative;isolation:isolate}
+/* Windows can paint a light square behind the transparent WebView when
+   accessibility tools inspect the Dock. Fade to a solid settings footer. */
+#surface.dock::before{
+  content:"";position:absolute;inset:auto 0 0;height:48px;z-index:-1;pointer-events:none;
+  background:linear-gradient(transparent,#0b1421 55%);
+}
+#rail{overflow-y:auto;scrollbar-width:none;flex-shrink:1}
+#rail button{width:48px;height:46px;margin:3px auto;touch-action:none;border-radius:13px;background:#c1dcff0a}
+#rail button+button{margin-top:6px}
+#rail button:hover,#rail .moving{background:#c1dcff24}
+#rail svg{width:26px;height:26px}
+#rail .moving{outline:1px solid var(--mint);outline-offset:-2px;cursor:grabbing}
+#dockSettings{color:var(--muted);width:40px;min-height:38px;margin-top:auto}
+#rail:not(:empty)+#dockSettings{border-top:1px solid var(--line);border-radius:0}
+

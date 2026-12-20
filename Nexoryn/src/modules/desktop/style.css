@@ -1,0 +1,271 @@
+#guideX,
+#guideY {
+  position: absolute;
+  background: var(--mint);
+  opacity: 0.88;
+  pointer-events: none;
+  z-index: 10;
+}
+#guideX {
+  width: 1px;
+  top: 0;
+  bottom: 0;
+}
+#guideY {
+  height: 1px;
+  left: 0;
+  right: 0;
+}
+#surface .desktopApp {
+  flex-direction: column;
+  width: 90px;
+  height: 78px;
+  gap: 5px;
+  text-align: center;
+  padding: 4px;
+}
+.desktopApp :is(img, svg) {
+  height: 36px;
+  width: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px #0008);
+}
+.desktopApp span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+#surface.desktop {
+  background: transparent;
+  pointer-events: none;
+}
+.widget {
+  position: absolute;
+  pointer-events: auto;
+  transform-origin: top left;
+  transform: scale(var(--widget-scale));
+  opacity: var(--widget-opacity);
+  text-shadow: 0 1px 5px #000;
+  white-space: nowrap;
+}
+#surface.edit .widget {
+  cursor: move;
+  outline: 1px dashed var(--mint);
+  outline-offset: -2px;
+  touch-action: none;
+}
+#surface.desktop [data-align='left'] {
+  --side: start;
+  text-align: left;
+}
+#surface.desktop [data-align='center'] {
+  --side: center;
+  text-align: center;
+}
+#surface.desktop [data-align='right'] {
+  --side: end;
+  text-align: right;
+}
+#surface #wallClock {
+  width: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: var(--side, start);
+  gap: 8px;
+  background: transparent;
+  padding: 4px;
+  transform: scale(var(--widget-scale));
+}
+#wallClock > span:first-child {
+  font:
+    200 78px/0.99 'Segoe UI Light',
+    'Segoe UI Variable Display',
+    var(--font);
+  letter-spacing: -4px;
+  font-variant-numeric: tabular-nums;
+}
+#wallClock b {
+  font-weight: 200;
+  color: var(--mint);
+  padding: 0 3px;
+}
+#wallClock em {
+  font: 500 18px var(--font);
+  letter-spacing: 0;
+}
+#wallDate {
+  border-left: 3px solid var(--mint);
+  padding-left: 14px;
+  font-size: 1.38em;
+  line-height: 1.25;
+}
+#wallDetail {
+  padding-left: 17px;
+  font-size: 1em;
+}
+/* The accent and padding occupy 17px in all three positions, so a
+   change in alignment never moves the box under the pointer. */
+#wallClock[data-align='right'] #wallDate {
+  border: 0;
+  border-right: 3px solid var(--mint);
+  padding: 0 14px 0 0;
+}
+#wallClock[data-align='right'] #wallDetail {
+  padding: 0 17px 0 0;
+}
+#wallClock[data-align='center'] :is(#wallDate, #wallDetail) {
+  border: 0;
+  padding-inline: 8.5px;
+}
+#wallDetail:empty,
+#wallMonitor > div:empty {
+  display: none;
+}
+#wallMonitor {
+  width: 278px;
+}
+#wallMonitor #wallExtra,
+#wallMonitor #wallNet {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#wallMonitor,
+#wallMedia {
+  min-width: 278px;
+  padding: 8px 18px;
+  background: linear-gradient(135deg, var(--color-surface-hover), transparent 60%), var(--glass);
+  border: var(--edge);
+  border-radius: var(--r-lg);
+  font-variant-numeric: tabular-nums;
+}
+.plot {
+  display: grid;
+  grid-template-columns: 24px 48px 1fr 46px;
+  grid-template-areas: 'symbol label graph value';
+  justify-items: var(--side, start);
+  gap: 8px;
+  align-items: center;
+  height: 36px;
+}
+.plot:hover {
+  color: var(--mint);
+}
+.plot b,
+.plot strong {
+  font-weight: 550;
+}
+.plot b {
+  grid-area: label;
+}
+.plot strong {
+  grid-area: value;
+}
+#wallMonitor[data-align='right'] .plot {
+  grid-template-columns: 46px 1fr 48px 24px;
+  grid-template-areas: 'value graph label symbol';
+}
+.plot svg {
+  grid-area: symbol;
+  width: 21px;
+  height: 21px;
+}
+.plot canvas {
+  grid-area: graph;
+  width: 90px;
+  height: 25px;
+}
+#wallNet,
+#wallExtra,
+#plotHint {
+  font-size: 0.88em;
+  padding: 6px 0;
+  text-align: inherit;
+  border-top: 1px solid var(--line);
+  white-space: pre;
+}
+#surface.desktop #plotHint {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  background: var(--solid-glass);
+  padding: 9px 12px;
+  border: var(--edge);
+  color: var(--mint);
+  white-space: normal;
+  line-height: 1.45;
+  opacity: var(--widget-opacity);
+  font-size: calc(0.88em * var(--widget-scale));
+  overflow: visible;
+  animation: revealDetail var(--hover) var(--ease);
+}
+#wallMonitor[data-detail='above'],
+#plotHint[data-side='below'] {
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+}
+#wallMonitor[data-detail='below'],
+#plotHint[data-side='above'] {
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+#surface #plotHint[data-side='above'] {
+  border-bottom: 0;
+  transform-origin: bottom;
+}
+#surface #plotHint[data-side='below'] {
+  border-top: 0;
+  transform-origin: top;
+}
+@keyframes revealDetail {
+  from {
+    opacity: 0;
+    transform: scaleY(0.65);
+  }
+}
+#plotHint:empty {
+  display: none;
+}
+#wallMedia {
+  width: 345px;
+  min-height: 90px;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 60px;
+  grid-template-areas: 'artwork track wave';
+}
+#wallMedia[data-align='right'] {
+  grid-template-areas: 'wave track artwork';
+}
+#wallMedia .bars {
+  grid-area: wave;
+  justify-self: var(--side, start);
+}
+#songCover {
+  grid-area: artwork;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+#wallMedia div {
+  grid-area: track;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 3px;
+}
+#wallMedia :is(span, b) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#songArtist {
+  font-size: 0.9em;
+  color: var(--muted);
+}
+#songLine {
+  font-size: 0.86em;
+  color: var(--mint);
+}
+#songTime {
+  width: 100%;
+  height: 5px;
+  accent-color: var(--mint);
+}

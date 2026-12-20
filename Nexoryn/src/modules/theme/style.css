@@ -1,0 +1,359 @@
+:root {
+  --color-background: #08090c;
+  --color-surface: rgba(12, 14, 18, 0.72);
+  --color-surface-hover: #ffffff14;
+  --color-surface-active: #00e5ff1f;
+  --color-primary: #f2f5f8;
+  --color-secondary: #a1a8b3;
+  --color-muted: #737b88;
+  --color-accent: #00e5ff;
+  --color-accent-soft: #8defff;
+  --color-border: #ffffff26;
+  --color-divider: #ffffff1a;
+  --color-success: #62e6a7;
+  --color-warning: #ffca68;
+  --color-danger: #ff647c;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --pill: 999px;
+  --u: 4px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion: 1;
+  --hover: calc(120ms * var(--motion));
+  --pop: calc(200ms * var(--motion));
+  --expand: calc(285ms * var(--motion));
+  --glass-ink: #0c0e12;
+  --glass-border: 15%;
+  --curve: 999px;
+  --inset: 0px;
+  --bar-h: 46px;
+  --app-icon: 30px;
+  --island-w: 414px;
+  --glass: color-mix(in srgb, var(--glass-ink) calc(var(--opacity) * 45%), transparent);
+  --solid-glass: color-mix(in srgb, var(--glass-ink) calc(var(--opacity) * 62%), transparent);
+  --edge: 1px solid color-mix(in srgb, white var(--glass-border), transparent);
+}
+:root:is([data-theme='obsidian'], [data-theme='minimal']) {
+  --mint: var(--color-accent);
+  --muted: var(--color-secondary);
+  --line: var(--color-divider);
+  --color-surface-active: color-mix(in srgb, var(--mint) 12%, transparent);
+  --glow: color-mix(in srgb, var(--mint) 28%, transparent);
+}
+:root[data-motion='reduced'] {
+  --motion: 0.35 !important;
+}
+:root[data-motion='none'] {
+  --motion: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0 !important;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+:root[data-motion='none'] * {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+:root:not([data-theme='classic']) body {
+  color: var(--color-primary);
+  font-family: var(--font), 'Segoe UI Variable', 'Segoe UI', sans-serif;
+}
+:root:not([data-theme='classic']) #surface:not(.topbar, .dock, .desktop) {
+  background: linear-gradient(150deg, var(--color-surface-hover), transparent 42%), var(--solid-glass);
+  animation: pop var(--pop) var(--ease);
+}
+@keyframes pop {
+  from {
+    transform: translateY(-5px) scale(0.985);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+:root:not([data-theme='classic']) button {
+  transition:
+    background var(--hover),
+    color var(--hover),
+    transform calc(80ms * var(--motion)) var(--ease);
+}
+:root:not([data-theme='classic'])
+  :is(
+    #settings,
+    #player,
+    #launcher,
+    #service,
+    #forecast,
+    #calendar,
+    #mixer,
+    #overflow,
+    #specs,
+    #serviceHead,
+    .serviceHead,
+    aside
+  ) {
+  background: transparent;
+}
+:root:not([data-theme='classic'])
+  :is(.group, .channel, .trayTile, .preview, .tabs, .searchbox, .specVolumes > div) {
+  background: var(--color-surface-hover);
+  border-color: var(--line);
+  border-radius: var(--r-md);
+}
+:root:not([data-theme='classic'])
+  :is(
+    aside button[aria-pressed='true'],
+    .tabs button[aria-pressed='true'],
+    #matches [aria-selected='true'],
+    #matches [aria-selected='true']:hover,
+    .today,
+    .activeTile
+  ) {
+  background: var(--color-surface-active);
+  color: var(--mint);
+}
+:root:not([data-theme='classic'])
+  :is(
+    .panelHead,
+    .calHead,
+    .specHead,
+    .serviceHead,
+    #serviceBrand,
+    .row,
+    aside button,
+    .textBtn,
+    #matches button,
+    .searchbox input
+  ) {
+  color: var(--color-primary);
+}
+:root:not([data-theme='classic']) :is(#fullToggle, .switch[aria-checked='true']) {
+  background: var(--mint);
+  color: var(--color-background);
+}
+:root:not([data-theme='classic']) aside {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  min-height: 0;
+}
+:root:not([data-theme='classic']) .preview,
+:root:not([data-theme='classic']) #sample {
+  background: var(--glass);
+  border: var(--edge);
+}
+:root:not([data-theme='classic'])
+  :is(#masterChannel .master, #location input, #integrations input, .voiceKeys button, #resetMs) {
+  background: var(--color-surface-hover);
+  border-color: var(--line);
+}
+:root:not([data-theme='classic']) #surface::before {
+  background: none !important;
+}
+:root:not([data-theme='classic']) option {
+  background: #181818;
+}
+:root:not([data-theme='classic']) #surface #design .row {
+  background: transparent;
+}
+:root:not([data-theme='classic']) #surface:not(.topbar) {
+  text-shadow: 0 1px 3px #000b;
+}
+:root:not([data-theme='classic']) #launcher .searchbox {
+  margin: 12px 14px;
+  border: var(--edge);
+}
+:root:not([data-theme='classic']) #launcher #matches {
+  min-height: 0;
+}
+:root:not([data-theme='classic']) #launcher #matches button {
+  border-radius: var(--r-sm);
+}
+:root:not([data-theme='classic']) .mark path {
+  fill: var(--mint);
+}
+:root:not([data-theme='classic']) .mark path:nth-child(2) {
+  fill: var(--color-accent-soft);
+}
+:root:not([data-theme='classic']) .mark path:nth-child(3) {
+  fill: var(--color-primary);
+}
+:root[data-theme='minimal'] {
+  --solid-glass: var(--color-background);
+  --glass: var(--color-background);
+}
+#design .editBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--solid-glass);
+  border-radius: 12px;
+  z-index: 2;
+  padding: 10px;
+  gap: 6px;
+  font-size: 13px;
+}
+#design .row {
+  min-height: 44px;
+  gap: 12px;
+}
+#design input[type='checkbox'] {
+  appearance: auto;
+  accent-color: var(--mint);
+  width: 18px;
+  height: 18px;
+}
+#design input[type='color'] {
+  background: none;
+  border: 0;
+}
+#design input[type='text'] {
+  max-width: 47%;
+}
+#design input[type='range'] {
+  width: 40%;
+}
+#shortcutList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+}
+#shortcutList button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#designNote {
+  color: var(--mint);
+  font-size: 13px;
+  margin-top: 6px;
+}
+#placement > .row {
+  cursor: grab;
+}
+#placement label {
+  flex: 1;
+  border: 0;
+}
+#design select {
+  max-width: 60%;
+  text-overflow: ellipsis;
+}
+#settings nav {
+  overflow: auto;
+  min-height: 64px;
+  scrollbar-width: thin;
+}
+
+:root[data-theme='classic'] .panelAction {
+  display: none;
+}
+.calHead {
+  display: flex !important;
+  gap: 3px;
+}
+#compact .iconOnly .track,
+#compact .iconOnly strong,
+#compact .iconOnly .meterHint,
+#compact .iconOnly #date,
+#compact .iconOnly #place,
+#compact #network.iconOnly span {
+  display: none;
+}
+#compact .iconOnly#meters .meter {
+  display: flex;
+}
+#compact .iconOnly#clock:before {
+  content: '';
+  box-sizing: border-box;
+  width: 17px;
+  height: 17px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentColor, currentColor) 50% 25% / 1px 6px no-repeat,
+    linear-gradient(currentColor, currentColor) 78% 58% / 5px 1px no-repeat;
+}
+#compact #mini.iconOnly .bars {
+  display: none;
+}
+#surface #design .editBar {
+  margin: 12px 0;
+}
+.calHead b {
+  flex: 1;
+}
+.panelAction {
+  flex: none;
+  margin: 0 !important;
+}
+#control .panelAction:first-of-type,
+.calHead .panelAction:first-of-type,
+#mixer .panelAction:first-of-type,
+#overflow .panelAction:first-of-type {
+  margin-left: auto !important;
+}
+#control .panelAction ~ #closeControl,
+#mixer .panelAction ~ #closeMixer {
+  margin-left: 0;
+}
+#design input[type='text'] {
+  background: var(--color-surface-hover);
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font: inherit;
+  min-width: 0;
+  user-select: text;
+}
+#design .row input[type='range'] {
+  min-width: 0;
+  flex: 1;
+  max-width: 46%;
+}
+#design output {
+  min-width: 32px;
+  text-align: right;
+}
+:root[data-theme='obsidian'] :is(#island, #design .editBar, .preview) {
+  backdrop-filter: blur(var(--blur));
+}
+:root[data-theme='minimal'] #surface {
+  --mint: var(--color-accent);
+  --glass: var(--glass-ink);
+  --solid-glass: var(--glass-ink);
+}
+@media (max-width: 660px) {
+  #surface #design .editBar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 335px) {
+  .panelAction {
+    display: none;
+  }
+  #design .editBar {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 500px) {
+  #settings aside {
+    overflow: auto;
+    min-height: 0;
+  }
+}

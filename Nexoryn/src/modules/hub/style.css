@@ -1,0 +1,37 @@
+#surface.topbar{
+  border:0;border-radius:0;
+  background:linear-gradient(to bottom,
+    rgb(7 16 29 / var(--opacity)),
+    rgb(10 24 41 / calc(var(--opacity)*.89)) 40%,
+    rgb(10 24 41 / calc(var(--opacity)*.62)) 70%,
+    rgb(10 24 41 / 0) 100%);
+  text-shadow:0 1px 3px #000e,0 0 7px #0008;
+}
+#compact {display:flex;align-items:center;height:100%;gap:clamp(5px,.6vw,11px);padding:0 8px 2px;line-height:1.22;font-variant-numeric:tabular-nums;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+#compact #expandSong{padding:1px 4px 1px 0}
+#network:not([hidden]) + #mini{margin-left:clamp(-3px,8px - .6vw,0px)}
+#compact .cover{width:30px;height:30px}
+#compact #clock,#compact #weather{padding-block:1px}
+#compact svg{filter:drop-shadow(0 1px 2px #0009)}
+#compact button{text-shadow:inherit}
+#compact>div{flex-shrink:0}
+#barSpacer{flex:1 0 12px;position:relative}
+#compact:has(#openWindows button:hover,#trayPins button:hover) #barSpacer::before{
+  content:attr(data-hint);position:absolute;top:50%;transform:translateY(-50%);left:0;z-index:3;
+  padding:6px 10px;color:#e6f1ff;background:#102030;border-radius:8px;font-size:12px;pointer-events:none;
+  max-width:clamp(160px,100%,420px);overflow:hidden;text-overflow:ellipsis
+}
+#compact .brand{flex:none;width:28px;height:32px;cursor:pointer}
+#compact .mark{width:21px;height:21px}
+#search{border:1px solid #92efd12d; background:#78ffce10;color:var(--mint);padding:5px 8px;gap:5px;font-size:.88em}
+#search svg{width:16px;height:16px}
+#search.conflict,.error #click{color:#ffd4a1}
+.divider{height:22px;width:1px;flex:none;background:var(--line)}
+.tools{display:flex;gap:1px}
+#compact .tool{width:26px;height:32px}
+#compact .tool svg{width:16px;height:16px}
+#compact .tool[aria-pressed=true]{color:var(--mint)}
+#compact .tool:hover,#search:hover,#clock:hover,#weather:hover{background:#c4ffff18}
+@media(max-width:1250px){#compact{gap:6px;padding:0 7px 2px}#search span,.divider{display:none}}
+@media(max-width:860px){#compact{gap:8px;font-size:min(var(--size),14px)}.tools{gap:0}#compact .tool{width:25px}#search{padding:5px}}
+@media(max-width:720px){#compact{font-size:12px}#compact .tool{width:22px}#compact .mark{width:19px}}

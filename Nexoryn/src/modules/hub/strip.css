@@ -1,0 +1,215 @@
+#centerZone,
+#leftZone,
+#rightZone,
+#openCenter,
+#island,
+#brandSettings > b,
+#brandSettings > .divider {
+  display: none;
+}
+:root:not([data-theme='classic']) #surface.topbar {
+  background: transparent;
+  overflow: hidden;
+  color: var(--color-primary);
+}
+:root:not([data-theme='classic']) #compact {
+  position: relative;
+  margin: 0;
+  height: calc(var(--bar-h) + var(--inset));
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--glass-ink) calc(24% + var(--opacity) * 76%), transparent),
+    color-mix(in srgb, var(--glass-ink) calc(var(--opacity) * 84%), transparent) 45%,
+    color-mix(in srgb, var(--glass-ink) calc(var(--opacity) * 52%), transparent) 72%,
+    transparent
+  );
+  padding: 0 clamp(10px, 1.6vw, 32px);
+  overflow: visible;
+  gap: 0;
+  font-size: var(--size);
+  text-shadow:
+    0 1px 3px #000,
+    0 0 7px #000b;
+  --mid: 225px;
+}
+#compact :is(#leftZone, #rightZone, #trayGroup, #workspace) {
+  align-items: center;
+  gap: clamp(8px, 1vw, 20px);
+  height: 100%;
+}
+:root:not([data-theme='classic']) #compact :is(#leftZone, #rightZone, #trayGroup, #workspace, #openCenter) {
+  display: flex;
+}
+#leftZone,
+#rightZone {
+  position: absolute;
+  min-width: 0;
+}
+#leftZone {
+  left: 1.45vw;
+  right: calc(50% + var(--left-gap, var(--mid)));
+}
+#rightZone {
+  right: calc(2vw + 36px);
+  left: calc(50% + var(--mid));
+  justify-content: flex-end;
+}
+#compact #openCenter {
+  margin-left: auto;
+  width: 30px;
+  height: 32px;
+}
+#compact :is(#leftZone, #rightZone) > * {
+  flex-shrink: 0;
+}
+#compact #leftZone #brandSettings {
+  width: auto;
+  gap: 10px;
+  color: var(--color-primary);
+  height: 34px;
+}
+#leftZone #brandSettings b {
+  display: block;
+  font:
+    600 16px 'Segoe UI Variable',
+    'Segoe UI';
+  letter-spacing: 0.1px;
+}
+#leftZone .brand .mark {
+  width: 30px;
+  height: 30px;
+  transition: filter var(--hover);
+}
+#leftZone .brand:hover .mark {
+  filter: drop-shadow(0 0 6px var(--mint));
+}
+#brandSettings .divider {
+  height: 17px;
+  margin: 0 10px 0 18px;
+  background: var(--muted);
+}
+#leftZone #brandSettings > .divider {
+  display: flex;
+}
+:root:not([data-theme='classic']) #compact #centerZone {
+  display: flex;
+  align-items: center;
+  overflow: auto;
+  scrollbar-width: none;
+  position: absolute;
+  gap: 10px;
+  height: 100%;
+}
+#centerZone > * {
+  flex: none;
+}
+#compact #workspace {
+  gap: 5px;
+}
+#workspace button {
+  border: 1px solid transparent;
+  border-radius: var(--pill);
+  min-width: 37px;
+  padding: 0 8px;
+  height: 26px;
+  background: var(--color-surface-hover);
+  font-weight: 600;
+  max-width: 120px;
+  overflow: hidden;
+}
+#workspace button[aria-pressed='true'],
+#workspace button:only-child {
+  background: var(--color-surface-active);
+  color: var(--mint);
+  border-color: var(--mint);
+  box-shadow: 0 0 12px var(--glow);
+  animation: reveal var(--pop) var(--ease);
+}
+:root:not([data-theme='classic']) #compact #search {
+  width: 32px;
+  padding: 0;
+  height: 32px;
+  background: none;
+  border: none;
+  color: inherit;
+}
+:root:not([data-theme='classic']) #compact #search span,
+.overflowed,
+.iconOnly > span:not(#sky),
+.iconOnly .miniLabel,
+.iconOnly .transport,
+.iconOnly #openWindows,
+.iconOnly#trayGroup #trayPins {
+  display: none !important;
+}
+:root:not([data-theme='classic'])
+  #compact
+  :is(#openCenter, #search, #openMixer, #batteryStatus, #linkStatus)
+  svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.8;
+  filter: none;
+}
+#compact #batteryStatus svg {
+  width: 27px !important;
+}
+#batteryStatus {
+  gap: 5px;
+}
+#batteryStatus.charging svg {
+  color: var(--mint);
+}
+:root:not([data-theme='classic']) #weather div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+:root:not([data-theme='classic']) #weather {
+  gap: 8px;
+  padding-right: 1.5vw;
+  border-radius: 0;
+  border-right: 1px solid var(--muted);
+}
+:root:not([data-theme='classic']) #weather :is(#place, strong) {
+  font-size: 1em;
+  color: inherit;
+  font-weight: 500;
+}
+:root:not([data-theme='classic']) #weather #sky {
+  display: flex;
+  color: inherit;
+}
+:root:not([data-theme='classic']) #compact .meterHint {
+  right: 0;
+  max-width: 330px;
+}
+:root:not([data-theme='classic']) #compact #running {
+  min-width: 0;
+  max-width: 24vw;
+}
+#rightZone #mini,
+#leftZone #mini {
+  display: flex;
+}
+@media (max-width: 1120px) {
+  #leftZone #brandSettings b,
+  #compact #leftZone .divider,
+  #rightZone #place {
+    display: none !important;
+  }
+  #compact #workspace button {
+    min-width: 28px;
+    padding: 0 4px;
+  }
+}
+@media (max-width: 850px) {
+  #charge,
+  #linkStatus,
+  #rightZone #temp,
+  #workspace button:not([aria-pressed='true']):not(:only-child) {
+    display: none;
+  }
+}

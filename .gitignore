@@ -1,0 +1,42 @@
+# Toolchain, dependencies and generated files
+.tools/
+.cache/
+.cargo/
+.rustup/
+node_modules/
+target/
+/Nexoryn/src-tauri/gen/
+/Nexoryn/ui/app.js
+/Nexoryn/ui/app.css
+*.log
+*.tsbuildinfo
+*.exe
+*.pdb
+*.dmp
+
+# Local settings, WebView2 sessions and exported layouts
+Data/
+TestData/
+BenchData/
+WebView2*/
+Themes/
+config.json
+config.json.*
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+*.p12
+
+# Local reports, workspace inventories and editor state
+/OBSIDIAN.md
+/So-do-Nexoryn/
+.vscode/
+.idea/
+*.local
+*.bak
+Thumbs.db
+Desktop.ini
+.DS_Store

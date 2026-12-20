@@ -1,0 +1,31 @@
+* { box-sizing:border-box }
+:root {
+  color-scheme:dark; --opacity:.78; --font:"Segoe UI"; --size:14px;
+  --mint:#88f1cf; --line:#d4edff24; --muted:#b9c6d5;
+}
+body { margin:0; overflow:hidden; background:transparent; color:#f4f8ff; font:var(--size)/1.4 var(--font),sans-serif; user-select:none }
+#surface {
+  /* Windows clips the acrylic panel. A second curve exposes the backdrop at the corners. */
+  height:100vh; width:100vw; overflow:hidden;
+  background:radial-gradient(ellipse at top left,#50d7ba1d,transparent 50%),
+    linear-gradient(115deg,#0d19243d,#101a2e33),rgb(9 18 31 / var(--opacity));
+  border:0; text-shadow:0 1px 3px #0006;
+}
+[hidden] {display:none!important}
+/* Keep translucent popups clean when Windows paints its scrollbar corner. */
+#surface:has(:is(#forecast,#calendar,#overflow,#specs):not([hidden]))::before{
+  content:"";position:fixed;inset:auto 0 0;height:48px;pointer-events:none;z-index:-1;
+  background:linear-gradient(transparent,#0b1421 55%);
+}
+svg {width:18px; height:18px; stroke-width:1.7; flex-shrink:0; pointer-events:none}
+button, select {font:inherit; color:inherit; cursor:pointer; background:none; border:0; border-radius:8px}
+button {display:flex; align-items:center; justify-content:center; gap:10px; padding:0; transition:background 120ms,color 120ms}
+button:hover:not(:disabled) {background:#eef9ff15; color:white}
+button:disabled {opacity:.5; cursor:default}
+button:active:not(:disabled) {transform:translateY(1px)}
+:focus-visible {outline:2px solid var(--mint); outline-offset:1px}
+.brand {display:flex; align-items:center; gap:9px; font:650 19px "Segoe UI",sans-serif; letter-spacing:-.5px; cursor:grab}
+.mark {width:29px; height:29px}
+.tool {height:32px; width:32px; color:var(--muted)}
+[data-drag] {cursor:grab}
+[data-drag]:active {cursor:grabbing}

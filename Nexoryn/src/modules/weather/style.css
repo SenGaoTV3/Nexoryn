@@ -1,0 +1,35 @@
+#weather{gap:9px;text-align:left;padding:3px 6px}
+#weather div{min-width:0;display:grid}
+#weather strong{font-size:.96em;font-weight:600}
+#place{overflow:hidden;text-overflow:ellipsis;max-width:100px;font-size:.84em;color:#e1e9f7}
+#sky {display:flex;color:#ffe3a3}
+#sky svg{width:23px;height:23px}
+@media(max-width:915px){#sky{display:none}#weather strong{font-size:.82em}}
+#forecast{height:100%;padding:12px 19px;display:flex;flex-direction:column;overflow:auto;background:linear-gradient(155deg,#1c62744d,transparent 55%),#08152785;font-variant-numeric:tabular-nums}
+.forecastHead,.hourHead,.forecastFoot,#nowTemp,#tomorrowTemp,.hourHead small{display:flex;align-items:center;gap:7px}
+.forecastHead{border-bottom:1px solid var(--line);padding-bottom:8px}
+#forecastPlace{flex:1;font-size:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#forecastData{margin:auto 0}
+.conditions{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;margin:12px 0}
+.conditions>div{display:grid;justify-items:start;gap:3px;padding-left:9px}
+#nowTemp{font-size:3.05em;font-weight:550;letter-spacing:-.045em;line-height:1.15;gap:14px}
+#nowTemp svg{width:44px;height:44px;stroke-width:1.5}
+#forecastData small,.forecastFoot,#metrics span{font-size:.86em;color:var(--muted)}
+.conditions .tomorrow{border-left:1px solid var(--line);padding-left:25px}
+#tomorrowTemp{font-size:1.38em}
+#tomorrowTemp svg{width:24px;height:24px}
+.conditions svg,#hours svg{color:#ffe5a5}
+.hourHead{gap:4px}
+.hourHead strong{margin-right:auto}
+.hourHead small svg{width:13px;color:#9cdcff}
+#hours{display:flex;overflow:auto;scrollbar-width:none;scroll-snap-type:x proximity;gap:4px;padding:6px 0 14px}
+#hours>div{flex:0 0 calc((100% - 24px)/7);display:grid;gap:4px;justify-items:center;scroll-snap-align:start;border-radius:10px;background:#cadaff0d;padding:8px 0}
+#hours span{font-size:.84em;color:#d0dce9}
+#hours svg{width:21px;height:21px}
+#forecastData #hours small{color:#9cdcff}
+#metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#metrics>div{display:grid;grid-template-columns:24px 1fr;align-items:center;column-gap:7px;padding:8px 10px;border-radius:10px;background:#cde8ff0b}
+#metrics svg{grid-row:span 2;color:var(--mint);width:20px;height:20px}
+#metrics strong{font-size:1.06em;font-weight:600}
+.forecastFoot{justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;margin-top:9px}
+.forecastFoot span:last-child{white-space:nowrap}
